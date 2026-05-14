@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Long O Sound — OA, OW, O_E</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:#f0f9ff;min-height:100vh;}
+
+.page{max-width:860px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+
+/* Hero */
+.hero{text-align:center;padding:2rem 1rem 1.5rem;margin-bottom:2rem;background:linear-gradient(135deg,#fef9c3 0%,#d1fae5 50%,#dbeafe 100%);border-radius:24px;border:2px solid #fde68a;box-shadow:0 4px 20px rgba(0,0,0,0.06);}
+.hero h1{font-family:'Fredoka One',cursive;font-size:2.6rem;color:#1e40af;letter-spacing:1px;line-height:1.2;}
+.hero p{font-size:1.05rem;color:#4b5563;margin-top:.5rem;font-weight:600;}
+
+/* Legend */
+.spelling-legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;}
+.badge{padding:10px 22px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.15rem;letter-spacing:1px;}
+.badge-oa{background:#fef3c7;color:#92400e;border:2.5px solid #fbbf24;}
+.badge-ow{background:#d1fae5;color:#065f46;border:2.5px solid #34d399;}
+.badge-oe{background:#dbeafe;color:#1e3a8a;border:2.5px solid #60a5fa;}
+
+/* Sections */
+.section{margin-bottom:2.5rem;background:white;border-radius:20px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);border:1.5px solid #e5e7eb;}
+.section-title{font-family:'Fredoka One',cursive;font-size:1.4rem;color:#1f2937;margin-bottom:.5rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.section-subtitle{font-size:.95rem;color:#6b7280;font-weight:600;margin-bottom:1.2rem;}
+.tag{font-size:.68rem;font-family:'Nunito',sans-serif;font-weight:800;padding:4px 11px;border-radius:20px;letter-spacing:.6px;text-transform:uppercase;}
+.tag-listen{background:#fce7f3;color:#9d174d;}
+.tag-read{background:#e0e7ff;color:#3730a3;}
+.tag-write{background:#dcfce7;color:#14532d;}
+.tag-think{background:#fff7ed;color:#9a3412;}
+
+/* ── Activity 1: Word Wall ── */
+.word-group-label{font-family:'Fredoka One',cursive;font-size:1rem;margin:14px 0 6px;}
+.wg-oa{color:#92400e;}
+.wg-ow{color:#065f46;}
+.wg-oe{color:#1e3a8a;}
+.word-wall{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px;}
+.word-card{padding:10px 18px;border-radius:16px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s;border:2.5px solid transparent;user-select:none;display:flex;align-items:center;gap:7px;}
+.word-card:hover{transform:scale(1.09);box-shadow:0 4px 14px rgba(0,0,0,0.13);}
+.word-card.oa{background:#fef3c7;color:#78350f;border-color:#fbbf24;}
+.word-card.ow{background:#d1fae5;color:#064e3b;border-color:#34d399;}
+.word-card.oe{background:#dbeafe;color:#1e3a8a;border-color:#60a5fa;}
+.word-card.playing{transform:scale(1.16);box-shadow:0 6px 18px rgba(0,0,0,0.18);}
+.word-card .speaker{font-size:1rem;opacity:.7;}
+.rv-loading{font-size:.85rem;color:#9ca3af;font-weight:600;padding:6px 10px;}
+
+/* ── Activity 2: Sort ── */
+.sort-bank{display:flex;flex-wrap:wrap;gap:9px;padding:14px;background:#f9fafb;border-radius:14px;border:2px dashed #d1d5db;min-height:58px;margin-bottom:14px;}
+.sort-columns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.sort-col{border-radius:14px;border:2px solid;padding:12px;min-height:130px;}
+.sort-col.oa{border-color:#fbbf24;background:#fffbeb;}
+.sort-col.ow{border-color:#34d399;background:#f0fdf4;}
+.sort-col.oe{border-color:#60a5fa;background:#eff6ff;}
+.sort-col-title{font-family:'Fredoka One',cursive;font-size:1.2rem;text-align:center;margin-bottom:9px;padding:4px;border-radius:8px;}
+.sort-col.oa .sort-col-title{color:#92400e;background:#fef3c7;}
+.sort-col.ow .sort-col-title{color:#065f46;background:#d1fae5;}
+.sort-col.oe .sort-col-title{color:#1e3a8a;background:#dbeafe;}
+.sort-col-words{display:flex;flex-wrap:wrap;gap:7px;min-height:60px;}
+.sort-word{padding:7px 14px;border-radius:20px;font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .12s,opacity .2s;border:2px solid;}
+.sort-word:hover{transform:scale(1.08);}
+.sort-word.neutral{background:white;color:#374151;border-color:#d1d5db;}
+.sort-word.oa{background:#fef3c7;color:#78350f;border-color:#fbbf24;}
+.sort-word.ow{background:#d1fae5;color:#064e3b;border-color:#34d399;}
+.sort-word.oe{background:#dbeafe;color:#1e3a8a;border-color:#60a5fa;}
+.sort-word.correct{opacity:1;}
+.sort-word.wrong{background:#fee2e2;color:#991b1b;border-color:#f87171;animation:shake .3s;}
+.sort-word.selected{outline:3px solid #3b82f6;outline-offset:2px;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ── Activity 3: Sentence choose ── */
+.sent-list{display:flex;flex-direction:column;gap:13px;}
+.sent-row{padding:12px 16px;background:#f9fafb;border-radius:14px;border:1.5px solid #e5e7eb;}
+.sent-text{font-size:1.05rem;font-weight:700;color:#1f2937;margin-bottom:10px;line-height:1.6;}
+.sent-text .blank-slot{display:inline-block;border-bottom:2.5px solid #60a5fa;min-width:80px;color:#1e3a8a;font-weight:800;text-align:center;padding:0 6px;}
+.sent-text .blank-slot.correct{border-bottom-color:#22c55e;color:#14532d;}
+.sent-text .blank-slot.wrong{border-bottom-color:#ef4444;color:#dc2626;}
+.sent-options{display:flex;flex-wrap:wrap;gap:8px;}
+.sent-opt{padding:7px 18px;border-radius:20px;border:2px solid #d1d5db;font-size:.95rem;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;background:white;color:#374151;transition:all .15s;}
+.sent-opt:hover:not(:disabled){background:#eff6ff;border-color:#60a5fa;color:#1e3a8a;}
+.sent-opt.correct{background:#d1fae5;border-color:#22c55e;color:#065f46;}
+.sent-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.sent-opt:disabled{cursor:default;opacity:.8;}
+
+/* ── Activity 4: Multiple choice spelling ── */
+.mc-list{display:flex;flex-direction:column;gap:14px;}
+.mc-q{padding:14px 16px;background:#f9fafb;border-radius:14px;border:1.5px solid #e5e7eb;}
+.mc-q-text{font-size:1rem;font-weight:700;color:#1f2937;margin-bottom:10px;}
+.mc-options{display:flex;flex-wrap:wrap;gap:8px;}
+.mc-btn{padding:8px 20px;border-radius:20px;border:2px solid #d1d5db;font-size:.95rem;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;background:white;color:#374151;transition:all .15s;}
+.mc-btn:hover:not(:disabled){background:#eff6ff;border-color:#60a5fa;color:#1e3a8a;}
+.mc-btn.correct{background:#d1fae5;border-color:#22c55e;color:#065f46;}
+.mc-btn.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.mc-btn:disabled{cursor:default;}
+.mc-hint{font-size:.85rem;font-weight:700;margin-top:7px;min-height:18px;}
+
+/* ── Activity 5: Unscramble ── */
+.unsc-list{display:flex;flex-direction:column;gap:12px;}
+.unsc-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 16px;background:#f9fafb;border-radius:14px;border:1.5px solid #e5e7eb;}
+.scrambled{font-family:'Fredoka One',cursive;font-size:1.25rem;color:#7c3aed;letter-spacing:4px;padding:5px 14px;background:#ede9fe;border-radius:10px;border:2px dashed #a78bfa;}
+.unsc-hint-badge{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:12px;}
+.unsc-hint-badge.oa{background:#fef3c7;color:#92400e;}
+.unsc-hint-badge.ow{background:#d1fae5;color:#065f46;}
+.unsc-hint-badge.oe{background:#dbeafe;color:#1e3a8a;}
+.unsc-input{border:2px solid #a78bfa;border-radius:10px;padding:6px 12px;font-size:1rem;font-family:'Nunito',sans-serif;font-weight:700;width:130px;color:#4c1d95;outline:none;background:white;}
+.unsc-input:focus{border-color:#7c3aed;}
+.unsc-input.correct{border-color:#22c55e;background:#dcfce7;color:#14532d;}
+.unsc-input.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b;}
+.unsc-result{font-size:.9rem;font-weight:700;}
+
+/* ── Activity 6: Odd One Out ── */
+.odd-list{display:flex;flex-direction:column;gap:12px;}
+.odd-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 16px;background:#f9fafb;border-radius:14px;border:1.5px solid #e5e7eb;}
+.odd-num{font-family:'Fredoka One',cursive;color:#9ca3af;font-size:1.1rem;min-width:22px;}
+.odd-btn{padding:8px 18px;border-radius:20px;border:2px solid #d1d5db;font-size:1rem;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;background:white;color:#374151;transition:all .15s;}
+.odd-btn:hover:not(:disabled){transform:scale(1.07);}
+.odd-btn.correct{background:#fef3c7;border-color:#f59e0b;color:#78350f;}
+.odd-btn.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.odd-btn:disabled{cursor:default;}
+.odd-explain{font-size:.82rem;font-weight:700;color:#6b7280;margin-left:4px;}
+
+/* ── Activity 7: Story ── */
+.story-bank{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px;}
+.story-bank-word{padding:7px 16px;border-radius:20px;font-weight:700;font-size:.95rem;background:white;border:2px solid #d1d5db;color:#374151;}
+.story-text{font-size:1.05rem;font-weight:600;line-height:2.4;color:#1f2937;padding:18px;background:#f9fafb;border-radius:14px;border:1.5px solid #e5e7eb;}
+.story-blank{border:none;border-bottom:2.5px solid #60a5fa;background:transparent;font-size:1rem;font-family:'Nunito',sans-serif;font-weight:700;width:96px;color:#1e3a8a;outline:none;text-align:center;margin:0 3px;}
+.story-blank.correct{border-bottom-color:#22c55e;color:#14532d;}
+.story-blank.wrong{border-bottom-color:#ef4444;color:#991b1b;}
+
+/* Buttons & Feedback */
+.btn-row{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.check-btn{padding:11px 26px;border-radius:26px;border:none;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:all .15s;letter-spacing:.5px;}
+.check-btn:hover{transform:scale(1.04);}
+.btn-blue{background:#3b82f6;color:white;}
+.btn-blue:hover{background:#2563eb;}
+.btn-green{background:#22c55e;color:white;}
+.btn-green:hover{background:#16a34a;}
+.btn-purple{background:#8b5cf6;color:white;}
+.btn-purple:hover{background:#7c3aed;}
+.reset-btn{padding:9px 20px;border-radius:20px;border:1.5px solid #d1d5db;background:transparent;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;color:#6b7280;cursor:pointer;}
+.reset-btn:hover{background:#f3f4f6;}
+.feedback{font-size:.95rem;font-weight:700;margin-top:10px;padding:10px 16px;border-radius:12px;display:none;}
+.feedback.show{display:block;}
+.feedback.great{background:#dcfce7;color:#14532d;}
+.feedback.good{background:#fef3c7;color:#78350f;}
+.feedback.try{background:#fee2e2;color:#991b1b;}
+
+hr.divider{border:none;border-top:2px dashed #e5e7eb;margin:2.5rem 0;}
+
+/* Footer */
+.footer{text-align:center;padding:1.5rem;background:linear-gradient(135deg,#fef9c3,#d1fae5);border-radius:20px;border:2px solid #fde68a;}
+.footer p{font-family:'Fredoka One',cursive;font-size:1.4rem;color:#1e40af;}
+.footer span{font-size:.95rem;color:#374151;font-weight:600;display:block;margin-top:.4rem;}
+
+@media(max-width:600px){
+  .sort-columns{grid-template-columns:1fr;}
+  .hero h1{font-size:1.9rem;}
+  .section-title{font-size:1.2rem;}
+  .word-card{font-size:1rem;padding:8px 13px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <h1>🐐 The Long O Sound</h1>
+    <p>Listen, read, and practice — OA, OW, and O_E all say the same thing!</p>
+  </div>
+
+  <div class="spelling-legend">
+    <div class="badge badge-oa">OA — goat, boat, coat</div>
+    <div class="badge badge-ow">OW — snow, show, low</div>
+    <div class="badge badge-oe">O_E — bone, stone, nose</div>
+  </div>
+
+  <!-- ── ACTIVITY 1 ── -->
+  <div class="section">
+    <div class="section-title">🔊 Activity 1 — Word Wall <span class="tag tag-listen">Listen</span></div>
+    <div class="section-subtitle">Tap any word to hear it! All these words have the same long O sound.</div>
+
+    <div class="word-group-label wg-oa">OA words</div>
+    <div class="word-wall">
+      <div class="word-card oa" onclick="sayWord(this,'boat')"><span class="speaker">🔊</span>boat</div>
+      <div class="word-card oa" onclick="sayWord(this,'goat')"><span class="speaker">🔊</span>goat</div>
+      <div class="word-card oa" onclick="sayWord(this,'coat')"><span class="speaker">🔊</span>coat</div>
+      <div class="word-card oa" onclick="sayWord(this,'road')"><span class="speaker">🔊</span>road</div>
+      <div class="word-card oa" onclick="sayWord(this,'toad')"><span class="speaker">🔊</span>toad</div>
+      <div class="word-card oa" onclick="sayWord(this,'soap')"><span class="speaker">🔊</span>soap</div>
+      <div class="word-card oa" onclick="sayWord(this,'foam')"><span class="speaker">🔊</span>foam</div>
+      <div class="word-card oa" onclick="sayWord(this,'toast')"><span class="speaker">🔊</span>toast</div>
+      <div class="word-card oa" onclick="sayWord(this,'oak')"><span class="speaker">🔊</span>oak</div>
+      <div class="word-card oa" onclick="sayWord(this,'groan')"><span class="speaker">🔊</span>groan</div>
+    </div>
+
+    <div class="word-group-label wg-ow">OW words</div>
+    <div class="word-wall">
+      <div class="word-card ow" onclick="sayWord(this,'snow')"><span class="speaker">🔊</span>snow</div>
+      <div class="word-card ow" onclick="sayWord(this,'show')"><span class="speaker">🔊</span>show</div>
+      <div class="word-card ow" onclick="sayWord(this,'low')"><span class="speaker">🔊</span>low</div>
+      <div class="word-card ow" onclick="sayWord(this,'glow')"><span class="speaker">🔊</span>glow</div>
+      <div class="word-card ow" onclick="sayWord(this,'flow')"><span class="speaker">🔊</span>flow</div>
+      <div class="word-card ow" onclick="sayWord(this,'grow')"><span class="speaker">🔊</span>grow</div>
+      <div class="word-card ow" onclick="sayWord(this,'slow')"><span class="speaker">🔊</span>slow</div>
+      <div class="word-card ow" onclick="sayWord(this,'bowl')"><span class="speaker">🔊</span>bowl</div>
+      <div class="word-card ow" onclick="sayWord(this,'crow')"><span class="speaker">🔊</span>crow</div>
+      <div class="word-card ow" onclick="sayWord(this,'throw')"><span class="speaker">🔊</span>throw</div>
+    </div>
+
+    <div class="word-group-label wg-oe">O_E words (magic e)</div>
+    <div class="word-wall">
+      <div class="word-card oe" onclick="sayWord(this,'bone')"><span class="speaker">🔊</span>bone</div>
+      <div class="word-card oe" onclick="sayWord(this,'stone')"><span class="speaker">🔊</span>stone</div>
+      <div class="word-card oe" onclick="sayWord(this,'nose')"><span class="speaker">🔊</span>nose</div>
+      <div class="word-card oe" onclick="sayWord(this,'home')"><span class="speaker">🔊</span>home</div>
+      <div class="word-card oe" onclick="sayWord(this,'hole')"><span class="speaker">🔊</span>hole</div>
+      <div class="word-card oe" onclick="sayWord(this,'vote')"><span class="speaker">🔊</span>vote</div>
+      <div class="word-card oe" onclick="sayWord(this,'rope')"><span class="speaker">🔊</span>rope</div>
+      <div class="word-card oe" onclick="sayWord(this,'cone')"><span class="speaker">🔊</span>cone</div>
+      <div class="word-card oe" onclick="sayWord(this,'smoke')"><span class="speaker">🔊</span>smoke</div>
+      <div class="word-card oe" onclick="sayWord(this,'stove')"><span class="speaker">🔊</span>stove</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── ACTIVITY 2 ── -->
+  <div class="section">
+    <div class="section-title">📦 Activity 2 — Sort the Words <span class="tag tag-read">Read</span></div>
+    <div class="section-subtitle">Click a word from the bank to select it, then click the right column to place it!</div>
+    <div class="sort-bank" id="sort-bank"></div>
+    <div class="sort-columns">
+      <div class="sort-col oa">
+        <div class="sort-col-title">OA</div>
+        <div class="sort-col-words" id="drop-oa" onclick="dropWord('oa')"></div>
+      </div>
+      <div class="sort-col ow">
+        <div class="sort-col-title">OW</div>
+        <div class="sort-col-words" id="drop-ow" onclick="dropWord('ow')"></div>
+      </div>
+      <div class="sort-col oe">
+        <div class="sort-col-title">O_E</div>
+        <div class="sort-col-words" id="drop-oe" onclick="dropWord('oe')"></div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="check-btn btn-blue" onclick="checkSort()">Check Answers</button>
+      <button class="reset-btn" onclick="resetSort()">Reset</button>
+    </div>
+    <div class="feedback" id="sort-fb"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── ACTIVITY 3 ── -->
+  <div class="section">
+    <div class="section-title">🎯 Activity 3 — Choose the Right Word <span class="tag tag-think">Think</span></div>
+    <div class="section-subtitle">Read the sentence. Tap the word that best completes it!</div>
+    <div class="sent-list" id="sent-list"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── ACTIVITY 4 ── -->
+  <div class="section">
+    <div class="section-title">🔡 Activity 4 — Right Spelling? <span class="tag tag-read">Read</span></div>
+    <div class="section-subtitle">All options sound the same — pick the one spelled correctly!</div>
+    <div class="mc-list" id="mc-list"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── ACTIVITY 5 ── -->
+  <div class="section">
+    <div class="section-title">🔀 Activity 5 — Unscramble <span class="tag tag-think">Think</span></div>
+    <div class="section-subtitle">The letters are all mixed up! Type the correct word.</div>
+    <div class="unsc-list" id="unsc-list"></div>
+    <div class="btn-row">
+      <button class="check-btn btn-purple" onclick="checkUnscramble()">Check Answers</button>
+      <button class="reset-btn" onclick="resetUnscramble()">Reset</button>
+    </div>
+    <div class="feedback" id="unsc-fb"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── ACTIVITY 6 ── -->
+  <div class="section">
+    <div class="section-title">🦆 Activity 6 — Odd One Out <span class="tag tag-think">Think</span></div>
+    <div class="section-subtitle">All four words have the long O sound — but THREE share the same spelling. Find the one with a DIFFERENT spelling!</div>
+    <div class="odd-list" id="odd-list"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── ACTIVITY 7 ── -->
+  <div class="section">
+    <div class="section-title">📖 Activity 7 — Complete the Story <span class="tag tag-write">Write</span></div>
+    <div class="section-subtitle">Use the words in the bank to fill in the blanks. Type each word!</div>
+    <div class="story-bank" id="story-bank"></div>
+    <div class="story-text" id="story-area"></div>
+    <div class="btn-row">
+      <button class="check-btn btn-blue" onclick="checkStory()">Check Answers</button>
+      <button class="reset-btn" onclick="resetStory()">Reset</button>
+    </div>
+    <div class="feedback" id="story-fb"></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="footer">
+    <p>🌟 Amazing work today! 🌟</p>
+    <span>OA, OW, and O_E — three spellings, one sound: the long O!</span>
+  </div>
+
+</div><!-- .page -->
+
+<script>
+/* ── TTS ── */
+let _ttsVoice = null;
+function _getVoice() {
+  if (_ttsVoice) return _ttsVoice;
+  const voices = speechSynthesis.getVoices();
+  const preferred = ['Samantha','Google US English','Microsoft Zira','Alex','Karen'];
+  for (const name of preferred) {
+    const v = voices.find(v => v.name === name);
+    if (v) { _ttsVoice = v; return v; }
+  }
+  const usEn = voices.find(v => v.lang === 'en-US');
+  if (usEn) { _ttsVoice = usEn; return usEn; }
+  const en = voices.find(v => v.lang.startsWith('en'));
+  _ttsVoice = en || null;
+  return _ttsVoice;
+}
+speechSynthesis.onvoiceschanged = () => { _ttsVoice = null; };
+
+function sayWord(el, word) {
+  if (!('speechSynthesis' in window)) {
+    alert('Sorry, your browser does not support audio. Try Chrome or Safari.');
+    return;
+  }
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(word);
+  const voice = _getVoice();
+  if (voice) utter.voice = voice;
+  utter.lang = 'en-US';
+  utter.rate = 0.82;
+  utter.pitch = 1.05;
+  el.classList.add('playing');
+  utter.onend = () => el.classList.remove('playing');
+  utter.onerror = () => el.classList.remove('playing');
+  speechSynthesis.speak(utter);
+  setTimeout(() => el.classList.remove('playing'), 1400);
+}
+
+/* ── ACTIVITY 2: SORT ── */
+const sortWords = [
+  {word:'road',cat:'oa'},{word:'glow',cat:'ow'},{word:'home',cat:'oe'},
+  {word:'toad',cat:'oa'},{word:'crow',cat:'ow'},{word:'rope',cat:'oe'},
+  {word:'foam',cat:'oa'},{word:'grow',cat:'ow'},{word:'smoke',cat:'oe'},
+  {word:'groan',cat:'oa'},{word:'bowl',cat:'ow'},{word:'stove',cat:'oe'},
+];
+let sortSelected = null;
+
+function initSort() {
+  const bank = document.getElementById('sort-bank');
+  bank.innerHTML = '';
+  ['drop-oa','drop-ow','drop-oe'].forEach(id => document.getElementById(id).innerHTML = '');
+  [...sortWords].sort(() => Math.random() - .5).forEach(({word, cat}) => {
+    const el = document.createElement('div');
+    el.className = 'sort-word neutral';
+    el.textContent = word;
+    el.dataset.cat = cat;
+    el.onclick = () => selectSortWord(el);
+    bank.appendChild(el);
+  });
+  sortSelected = null;
+  document.getElementById('sort-fb').className = 'feedback';
+}
+
+function selectSortWord(el) {
+  if (el.classList.contains('correct')) return;
+  document.querySelectorAll('.sort-word.selected').forEach(e => {
+    e.classList.remove('selected');
+  });
+  if (sortSelected === el) { sortSelected = null; return; }
+  el.classList.add('selected');
+  sortSelected = el;
+}
+
+function dropWord(colCat) {
+  if (!sortSelected) return;
+  const correctCat = sortSelected.dataset.cat;
+  const word = sortSelected.textContent;
+  const target = document.getElementById('drop-' + colCat);
+  const el = document.createElement('div');
+  el.className = 'sort-word ' + colCat;
+  el.textContent = word;
+  el.dataset.cat = correctCat;
+  if (colCat === correctCat) {
+    el.classList.add('correct');
+    target.appendChild(el);
+    sortSelected.remove();
+    sortSelected = null;
+  } else {
+    el.classList.add('wrong');
+    target.appendChild(el);
+    setTimeout(() => {
+      el.remove();
+      sortSelected.classList.remove('selected');
+      sortSelected = null;
+    }, 700);
+  }
+}
+
+function checkSort() {
+  const remaining = document.querySelectorAll('#sort-bank .sort-word').length;
+  const correct = document.querySelectorAll('.sort-word.correct').length;
+  const total = sortWords.length;
+  const fb = document.getElementById('sort-fb');
+  fb.className = 'feedback show ' + (correct === total ? 'great' : correct >= Math.round(total * .6) ? 'good' : 'try');
+  fb.textContent = correct === total
+    ? '🎉 Perfect! All words are in the right column!'
+    : `You got ${correct} out of ${total} correct. Keep moving the remaining words!`;
+}
+
+function resetSort() { initSort(); }
+
+/* ── ACTIVITY 3: SENTENCE CHOOSE ── */
+const sentData = [
+  {
+    before: 'The', blank: 'boat', after: 'sailed across the lake.',
+    options: ['boat','vote','boot'], hint:'OA'
+  },
+  {
+    before: 'There was deep', blank: 'snow', after: 'on the ground.',
+    options: ['snow','know','now'], hint:'OW'
+  },
+  {
+    before: 'The dog chewed on a', blank: 'bone', after: 'in the yard.',
+    options: ['bone','cone','born'], hint:'O_E'
+  },
+  {
+    before: 'Please use', blank: 'soap', after: 'to wash your hands.',
+    options: ['soap','soup','scope'], hint:'OA'
+  },
+  {
+    before: 'The black', blank: 'crow', after: 'sat on the fence post.',
+    options: ['crow','crew','cow'], hint:'OW'
+  },
+  {
+    before: 'They tied the', blank: 'rope', after: 'to the big tree.',
+    options: ['rope','robe','road'], hint:'O_E'
+  },
+  {
+    before: 'The', blank: 'toad', after: 'jumped into the pond.',
+    options: ['toad','tod','told'], hint:'OA'
+  },
+  {
+    before: 'The lamp had a warm', blank: 'glow', after: 'in the dark room.',
+    options: ['glow','grow','flow'], hint:'OW'
+  },
+  {
+    before: 'We walked', blank: 'home', after: 'after school.',
+    options: ['home','hole','some'], hint:'O_E'
+  },
+];
+
+function initSentences() {
+  const list = document.getElementById('sent-list');
+  list.innerHTML = '';
+  sentData.forEach(({before, blank, after, options, hint}, i) => {
+    const row = document.createElement('div');
+    row.className = 'sent-row';
+    const slotId = 'slot-' + i;
+    row.innerHTML = `
+      <div class="sent-text">
+        ${i + 1}.&nbsp;${before} <span class="blank-slot" id="${slotId}">______</span> ${after}
+        <span style="font-size:.8rem;font-weight:700;color:#9ca3af;margin-left:8px;">[${hint}]</span>
+      </div>
+      <div class="sent-options" id="sent-opts-${i}"></div>`;
+    list.appendChild(row);
+    const shuffled = [...options].sort(() => Math.random() - .5);
+    shuffled.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'sent-opt';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        const slot = document.getElementById(slotId);
+        const allBtns = document.querySelectorAll(`#sent-opts-${i} .sent-opt`);
+        allBtns.forEach(b => { b.disabled = true; b.classList.remove('correct','wrong'); });
+        slot.textContent = opt;
+        slot.classList.remove('correct','wrong');
+        if (opt === blank) {
+          btn.classList.add('correct');
+          slot.classList.add('correct');
+        } else {
+          btn.classList.add('wrong');
+          slot.classList.add('wrong');
+          allBtns.forEach(b => { if (b.textContent === blank) b.classList.add('correct'); });
+          setTimeout(() => {
+            slot.textContent = blank;
+            slot.classList.remove('wrong');
+            slot.classList.add('correct');
+          }, 1000);
+        }
+      };
+      document.getElementById('sent-opts-' + i).appendChild(btn);
+    });
+  });
+}
+
+/* ── ACTIVITY 4: MC SPELLING ── */
+const mcData = [
+  {clue:'🚤 A vehicle that floats on water', options:['bote','boat','bowt','boet'], ans:'boat'},
+  {clue:'🌨️ Frozen white flakes that fall from the sky', options:['snoa','snoe','snow','sno'], ans:'snow'},
+  {clue:'🦴 What a dog loves to chew', options:['boan','bone','bown','bonne'], ans:'bone'},
+  {clue:'🧥 You wear this when it is cold outside', options:['coat','coet','cowt','cote'], ans:'coat'},
+  {clue:'🌟 To give off a soft, warm light', options:['glohe','gloa','glow','glowe'], ans:'glow'},
+  {clue:'🏠 The place where your family lives', options:['hoam','hoem','howm','home'], ans:'home'},
+  {clue:'🐸 A small frog-like animal that lives near ponds', options:['tode','towed','toad','toed'], ans:'toad'},
+  {clue:'🪢 A thick cord used for tying things', options:['roap','rope','roup','rowp'], ans:'rope'},
+];
+
+function initMC() {
+  const list = document.getElementById('mc-list');
+  list.innerHTML = '';
+  mcData.forEach(({clue, options, ans}, i) => {
+    const div = document.createElement('div');
+    div.className = 'mc-q';
+    div.innerHTML = `<div class="mc-q-text">${i + 1}. ${clue}</div>
+      <div class="mc-options" id="mc-opts-${i}"></div>
+      <div class="mc-hint" id="mc-hint-${i}"></div>`;
+    list.appendChild(div);
+    [...options].sort(() => Math.random() - .5).forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'mc-btn';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        const allBtns = document.querySelectorAll(`#mc-opts-${i} .mc-btn`);
+        allBtns.forEach(b => { b.disabled = true; });
+        const hint = document.getElementById('mc-hint-' + i);
+        if (opt === ans) {
+          btn.classList.add('correct');
+          hint.textContent = '✅ Correct!';
+          hint.style.color = '#15803d';
+        } else {
+          btn.classList.add('wrong');
+          allBtns.forEach(b => { if (b.textContent === ans) b.classList.add('correct'); });
+          hint.textContent = `❌ The correct spelling is "${ans}"`;
+          hint.style.color = '#dc2626';
+        }
+      };
+      document.getElementById('mc-opts-' + i).appendChild(btn);
+    });
+  });
+}
+
+/* ── ACTIVITY 5: UNSCRAMBLE ── */
+const unscData = [
+  {word:'toast', cat:'oa', clue:'🍞 You put butter on it'},
+  {word:'stone', cat:'oe', clue:'🪨 A small rock'},
+  {word:'throw', cat:'ow', clue:'⚾ What you do with a ball'},
+  {word:'groan', cat:'oa', clue:'😩 Sound of tiredness or pain'},
+  {word:'smoke', cat:'oe', clue:'💨 What rises from a fire'},
+  {word:'float', cat:'oa', clue:'🌊 To rest on top of water'},
+  {word:'elbow', cat:'ow', clue:'💪 The bend in the middle of your arm'},
+];
+
+function scramble(w) {
+  const a = w.split('');
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a.join('') === w ? scramble(w) : a.join('').toUpperCase();
+}
+
+function initUnscramble() {
+  const list = document.getElementById('unsc-list');
+  list.innerHTML = '';
+  unscData.forEach(({word, cat, clue}, i) => {
+    const sc = scramble(word);
+    const row = document.createElement('div');
+    row.className = 'unsc-row';
+    row.innerHTML = `
+      <span style="font-size:1.1rem;">${clue}</span>
+      <span class="scrambled">${sc}</span>
+      <span class="unsc-hint-badge ${cat}">${cat === 'oe' ? 'O_E' : cat.toUpperCase()}</span>
+      <input class="unsc-input" id="unsc-${i}" data-ans="${word}" placeholder="your word" autocomplete="off" spellcheck="false">
+      <span class="unsc-result" id="unsc-res-${i}"></span>`;
+    list.appendChild(row);
+  });
+  document.getElementById('unsc-fb').className = 'feedback';
+}
+
+function checkUnscramble() {
+  let correct = 0;
+  unscData.forEach(({word}, i) => {
+    const inp = document.getElementById('unsc-' + i);
+    const res = document.getElementById('unsc-res-' + i);
+    const val = inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if (val === word) {
+      inp.classList.add('correct');
+      res.textContent = '✅';
+      res.style.color = '#16a34a';
+      correct++;
+    } else if (val) {
+      inp.classList.add('wrong');
+      res.textContent = '❌ ' + word;
+      res.style.color = '#dc2626';
+    }
+  });
+  const fb = document.getElementById('unsc-fb');
+  fb.className = 'feedback show ' + (correct === unscData.length ? 'great' : correct >= 5 ? 'good' : 'try');
+  fb.textContent = correct === unscData.length
+    ? '🎉 You unscrambled every word!'
+    : `${correct} out of ${unscData.length} — look at the red ones and try again!`;
+}
+
+function resetUnscramble() {
+  unscData.forEach((_, i) => {
+    const inp = document.getElementById('unsc-' + i);
+    inp.value = ''; inp.className = 'unsc-input';
+    document.getElementById('unsc-res-' + i).textContent = '';
+  });
+  document.getElementById('unsc-fb').className = 'feedback';
+  initUnscramble();
+}
+
+/* ── ACTIVITY 6: ODD ONE OUT (different SPELLING, same sound) ── */
+const oddData = [
+  {words:['crow','glow','toad','show'],    odd:'toad',  reason:'"toad" is spelled OA — the others are OW'},
+  {words:['boat','coat','snow','road'],    odd:'snow',  reason:'"snow" is spelled OW — the others are OA'},
+  {words:['bone','stone','nose','flow'],   odd:'flow',  reason:'"flow" is spelled OW — the others are O_E'},
+  {words:['grow','throw','groan','low'],   odd:'groan', reason:'"groan" is spelled OA — the others are OW'},
+  {words:['home','smoke','soap','rope'],   odd:'soap',  reason:'"soap" is spelled OA — the others are O_E'},
+  {words:['foam','toast','slow','oak'],    odd:'slow',  reason:'"slow" is spelled OW — the others are OA'},
+  {words:['cone','hole','vote','bowl'],    odd:'bowl',  reason:'"bowl" is spelled OW — the others are O_E'},
+];
+
+function initOdd() {
+  const list = document.getElementById('odd-list');
+  list.innerHTML = '';
+  oddData.forEach(({words, odd, reason}, i) => {
+    const row = document.createElement('div');
+    row.className = 'odd-row';
+    row.innerHTML = `<span class="odd-num">${i + 1}.</span>`;
+    [...words].sort(() => Math.random() - .5).forEach(w => {
+      const btn = document.createElement('button');
+      btn.className = 'odd-btn';
+      btn.textContent = w;
+      btn.onclick = () => {
+        row.querySelectorAll('.odd-btn').forEach(b => b.disabled = true);
+        if (w === odd) {
+          btn.classList.add('correct');
+        } else {
+          btn.classList.add('wrong');
+          row.querySelectorAll('.odd-btn').forEach(b => {
+            if (b.textContent === odd) b.classList.add('correct');
+          });
+        }
+        const exp = document.createElement('span');
+        exp.className = 'odd-explain';
+        exp.textContent = (w === odd ? '✅ ' : '❌ ') + reason;
+        row.appendChild(exp);
+      };
+      row.appendChild(btn);
+    });
+    list.appendChild(row);
+  });
+}
+
+/* ── ACTIVITY 7: STORY ── */
+const storyWords = ['snow','coat','road','crow','stone','boat','glowed','home'];
+const storyBlanks = [
+  {id:'s0', ans:'snow'},
+  {id:'s1', ans:'coat'},
+  {id:'s2', ans:'road'},
+  {id:'s3', ans:'crow'},
+  {id:'s4', ans:'stone'},
+  {id:'s5', ans:'boat'},
+  {id:'s6', ans:'glowed'},
+  {id:'s7', ans:'home'},
+];
+
+function initStory() {
+  const bank = document.getElementById('story-bank');
+  bank.innerHTML = '';
+  storyWords.forEach(w => {
+    const el = document.createElement('div');
+    el.className = 'story-bank-word';
+    el.textContent = w;
+    bank.appendChild(el);
+  });
+  document.getElementById('story-area').innerHTML =
+    `One cold morning, the <input class="story-blank" id="s0" placeholder="___" autocomplete="off" spellcheck="false">
+    lay thick on the ground. Tom put on his warm
+    <input class="story-blank" id="s1" placeholder="___" autocomplete="off" spellcheck="false">
+    and walked down the long
+    <input class="story-blank" id="s2" placeholder="___" autocomplete="off" spellcheck="false">.
+    A black <input class="story-blank" id="s3" placeholder="___" autocomplete="off" spellcheck="false">
+    sat on a <input class="story-blank" id="s4" placeholder="___" autocomplete="off" spellcheck="false">
+    wall and watched him pass. At the lake, a small
+    <input class="story-blank" id="s5" placeholder="___" autocomplete="off" spellcheck="false">
+    was tied to the dock. A lantern inside it
+    <input class="story-blank" id="s6" placeholder="___" autocomplete="off" spellcheck="false">
+    like a little star. Tom smiled and turned back toward
+    <input class="story-blank" id="s7" placeholder="___" autocomplete="off" spellcheck="false">.`;
+  document.getElementById('story-fb').className = 'feedback';
+}
+
+function checkStory() {
+  let correct = 0;
+  storyBlanks.forEach(({id, ans}) => {
+    const inp = document.getElementById(id);
+    const val = inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if (val === ans) { inp.classList.add('correct'); correct++; }
+    else if (val) inp.classList.add('wrong');
+  });
+  const fb = document.getElementById('story-fb');
+  fb.className = 'feedback show ' + (correct === storyBlanks.length ? 'great' : correct >= 5 ? 'good' : 'try');
+  fb.textContent = correct === storyBlanks.length
+    ? '📖 Perfect story! Every word is correct!'
+    : `${correct} out of ${storyBlanks.length} correct — check the red ones!`;
+}
+
+function resetStory() { initStory(); }
+
+/* ── INIT ALL ── */
+initSort();
+initSentences();
+initMC();
+initUnscramble();
+initOdd();
+initStory();
+</script>
+</body>
+</html>
